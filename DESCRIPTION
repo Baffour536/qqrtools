@@ -21,7 +21,8 @@ Authors@R: c(
     person(
       "Dominic", "Owusu Abeyie",
       role    = "aut",
-      comment = c(ORCID = "0009-0007-9335-4543")
+      comment = c(ORCID = "0009-0007-9335-4543",
+                  affiliation = "Department of Statistics and Actuarial Science, Kwame Nkrumah University of Science and Technology, Private Mail Bag, Kumasi, Ghana")
     )
   )
 Description: Estimates quantile-on-quantile regression (QQR) models in the

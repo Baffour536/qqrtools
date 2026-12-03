@@ -62,7 +62,7 @@ Authors:
   \item Collins Baffour Kyei \email{collinskb536@gmail.com} (\href{https://orcid.org/0000-0002-4506-1865}{ORCID})
   \item William Godfred Cantah (\href{https://orcid.org/0000-0002-9051-1327}{ORCID})
   \item Peterson Owusu Junior (\href{https://orcid.org/0000-0001-6253-5770}{ORCID})
-  \item Dominic Owusu Abeyie (\href{https://orcid.org/0009-0007-9335-4543}{ORCID})
+  \item Dominic Owusu Abeyie (\href{https://orcid.org/0009-0007-9335-4543}{ORCID}) (affiliation: Department of Statistics and Actuarial Science, Kwame Nkrumah University of Science and Technology, Private Mail Bag, Kumasi, Ghana)
 }
 
 }

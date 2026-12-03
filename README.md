@@ -229,7 +229,9 @@ doi:10.1080/01621459.1998.10474104
 Collins Baffour Kyei (maintainer), William Godfred Cantah and Peterson
 Owusu Junior (Department of Economic Studies and Department of Data Science
 and Economic Policy, University of Cape Coast, Ghana), and Dominic Owusu
-Abeyie. ORCID iDs are listed in `DESCRIPTION`.
+Abeyie (Department of Statistics and Actuarial Science, Kwame Nkrumah
+University of Science and Technology, Private Mail Bag, Kumasi, Ghana).
+ORCID iDs are listed in `DESCRIPTION`.
 
 ## Licence
 
