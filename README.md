@@ -171,7 +171,7 @@ standard QR, exact recovery of noiseless models, bandwidth formulas, the
 dependence measures against brute-force definitions, input validation and
 all exported functions. Run it with `devtools::test()`. GitHub Actions runs
 `R CMD check` on Windows, macOS and Linux. Validation reports live in
-[`audit/`](audit/).
+[`audit/`](https://github.com/Baffour536/qqrtools/tree/master/audit).
 
 ## Citation
 
@@ -241,4 +241,4 @@ ORCID iDs are listed in `DESCRIPTION`.
 
 ## Licence
 
-MIT © 2025–2026 Collins Baffour Kyei et al. See [LICENSE.md](LICENSE.md).
+MIT © 2025–2026 Collins Baffour Kyei et al. See [LICENSE.md](https://github.com/Baffour536/qqrtools/blob/master/LICENSE.md).
