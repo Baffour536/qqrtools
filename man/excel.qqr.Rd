@@ -6,7 +6,7 @@
 \usage{
 excel.qqr(
   x,
-  file = "QQR_coefficients.xlsx",
+  file,
   which = c("both", "coef", "pvalue"),
   overwrite = TRUE,
   include_grid_value = TRUE,
@@ -18,7 +18,8 @@ excel.qqr(
 \code{\link{qqr}}.}
 
 \item{file}{Character string giving the path to the Excel file to be
-created. The default is \code{"QQR_coefficients.xlsx"}.}
+created. There is no default: supply a path, for example
+\code{tempfile(fileext = ".xlsx")}.}
 
 \item{which}{Character string indicating what to export: \code{"both"}
 for both coefficients and p-values, \code{"coef"} for coefficients

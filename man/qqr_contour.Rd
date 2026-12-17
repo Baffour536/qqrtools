@@ -23,7 +23,7 @@ qqr_contour(
   title = NULL,
   digits = 2L,
   snapshot = FALSE,
-  snapshot_file = "qqr_contour.png",
+  snapshot_file = NULL,
   ...
 )
 }
@@ -97,7 +97,7 @@ tooltips.  Default \code{2L}.}
 \code{FALSE}.}
 
 \item{snapshot_file}{Character; file path for the PNG.  Default
-\code{"qqr_contour.png"}.}
+\code{NULL}; must be supplied when \code{snapshot = TRUE}.}
 
 \item{...}{Currently unused.}
 }
@@ -158,7 +158,9 @@ if (requireNamespace("plotly", quietly = TRUE)) {
 }
 \dontrun{
 p <- qqr_contour(fit)
-htmlwidgets::saveWidget(p, "contour.html", selfcontained = TRUE)
+## needs pandoc for a self-contained file
+htmlwidgets::saveWidget(p, file.path(tempdir(), "contour.html"),
+                        selfcontained = TRUE)
 }
 
 }

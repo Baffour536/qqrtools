@@ -2,6 +2,8 @@
 #' @title The generic compare function
 #' @param x An object
 #' @param ... Further arguments passed to specific methods. Currently unused in the generic.
+#' @return The value returned by the method for the class of \code{x};
+#'   for objects of class \code{"qqr"} see \code{\link{compare.qqr}}.
 #' @export
 compare <- function(x, ...) {
   UseMethod("compare")
@@ -188,7 +190,8 @@ compare.qqr <- function(x,
 #' @param x An object of class \code{"qqr"}, as returned by
 #'   \code{\link{qqr}}.
 #' @param file Character string giving the path to the Excel file to be
-#'   created. Default is \code{"QQR_QR_comparison.xlsx"}.
+#'   created. There is no default: supply a path, for example
+#'   \code{tempfile(fileext = ".xlsx")}.
 #' @param coef As in \code{\link{compare.qqr}}: a character vector of
 #'   coefficient names or \code{"all"}. The default is the quantile
 #'   regressor, \code{x$independent}.
@@ -225,7 +228,7 @@ compare.qqr <- function(x,
 #'
 #' @export
 excel.compare.qqr <- function(x,
-                              file   = "QQR_QR_comparison.xlsx",
+                              file,
                               coef   = x$independent,
                               na.rm  = TRUE,
                               digits = NULL,
@@ -275,7 +278,8 @@ excel.compare.qqr <- function(x,
 #' @param x An object of class \code{"qqr"}, as returned by
 #'   \code{\link{qqr}}.
 #' @param file Character string giving the path to the Word document to
-#'   be created. Default is \code{"QQR_QR_comparison.docx"}.
+#'   be created. There is no default: supply a path, for example
+#'   \code{tempfile(fileext = ".docx")}.
 #' @param coef As in \code{\link{compare.qqr}}: a character vector of
 #'   coefficient names or \code{"all"}. The default is the quantile
 #'   regressor, \code{x$independent}.
@@ -315,7 +319,7 @@ excel.compare.qqr <- function(x,
 #'
 #' @export
 word.compare.qqr <- function(x,
-                             file   = "QQR_QR_comparison.docx",
+                             file,
                              coef   = x$independent,
                              na.rm  = TRUE,
                              digits = NULL,

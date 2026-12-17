@@ -11,6 +11,10 @@ compare(x, ...)
 
 \item{...}{Further arguments passed to specific methods. Currently unused in the generic.}
 }
+\value{
+The value returned by the method for the class of \code{x};
+for objects of class \code{"qqr"} see \code{\link{compare.qqr}}.
+}
 \description{
 The generic compare function
 }

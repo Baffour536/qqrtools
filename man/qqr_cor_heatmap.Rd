@@ -24,7 +24,7 @@ qqr_cor_heatmap(
   digits = 2L,
   min_cell_n = 3L,
   snapshot = FALSE,
-  snapshot_file = "qqr_cor_heatmap.png",
+  snapshot_file = NULL,
   ...
 )
 }
@@ -125,7 +125,7 @@ Default \code{3L}.}
 Default \code{FALSE}.}
 
 \item{snapshot_file}{Character; file path for the PNG.  Default
-\code{"qqr_cor_heatmap.png"}.}
+\code{NULL}; must be supplied when \code{snapshot = TRUE}.}
 
 \item{...}{Currently unused.}
 }

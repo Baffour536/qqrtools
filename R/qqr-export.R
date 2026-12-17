@@ -9,7 +9,8 @@
 #' @param x An object of class \code{"qqr"}, as returned by
 #'   \code{\link{qqr}}.
 #' @param file Character string giving the path to the Excel file to be
-#'   created. The default is \code{"QQR_coefficients.xlsx"}.
+#'   created. There is no default: supply a path, for example
+#'   \code{tempfile(fileext = ".xlsx")}.
 #' @param which Character string indicating what to export: \code{"both"}
 #'   for both coefficients and p-values, \code{"coef"} for coefficients
 #'   only, or \code{"pvalue"} for p-values only.
@@ -55,7 +56,7 @@
 #'
 #' @export
 excel.qqr <- function(x,
-                      file              = "QQR_coefficients.xlsx",
+                      file,
                       which             = c("both", "coef", "pvalue"),
                       overwrite         = TRUE,
                       include_grid_value = TRUE,
@@ -156,7 +157,8 @@ excel.qqr <- function(x,
 #' @param x An object of class \code{"qqr"}, as returned by
 #'   \code{\link{qqr}}.
 #' @param file Character string giving the path to the Word document to be
-#'   created. The default is \code{"QQR_results.docx"}.
+#'   created. There is no default: supply a path, for example
+#'   \code{tempfile(fileext = ".docx")}.
 #' @param coef Character string identifying which coefficient surface to
 #'   export. This can be the quantile regressor name, \code{"intercept"}
 #'   or \code{"(Intercept)"}, or the name of a control variable.
@@ -216,7 +218,7 @@ excel.qqr <- function(x,
 #'
 #' @export
 word.qqr <- function(x,
-                     file               = "QQR_results.docx",
+                     file,
                      coef               = x$independent,
                      which              = c("both", "coef", "pvalue", "coef_stars"),
                      grid_subset        = NULL,

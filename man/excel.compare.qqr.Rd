@@ -6,7 +6,7 @@
 \usage{
 excel.compare.qqr(
   x,
-  file = "QQR_QR_comparison.xlsx",
+  file,
   coef = x$independent,
   na.rm = TRUE,
   digits = NULL,
@@ -19,7 +19,8 @@ excel.compare.qqr(
 \code{\link{qqr}}.}
 
 \item{file}{Character string giving the path to the Excel file to be
-created. Default is \code{"QQR_QR_comparison.xlsx"}.}
+created. There is no default: supply a path, for example
+\code{tempfile(fileext = ".xlsx")}.}
 
 \item{coef}{As in \code{\link{compare.qqr}}: a character vector of
 coefficient names or \code{"all"}. The default is the quantile

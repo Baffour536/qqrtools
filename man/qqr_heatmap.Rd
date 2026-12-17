@@ -21,7 +21,7 @@ qqr_heatmap(
   title = NULL,
   digits = 2L,
   snapshot = FALSE,
-  snapshot_file = "qqr_heatmap.png",
+  snapshot_file = NULL,
   ...
 )
 }
@@ -112,7 +112,7 @@ alongside the interactive widget.  Default \code{FALSE}.}
 
 \item{snapshot_file}{Character; file path for the static PNG.  Used only
 when \code{snapshot = TRUE}.  Default
-\code{"qqr_heatmap.png"}.}
+\code{NULL}; must be supplied when \code{snapshot = TRUE}.}
 
 \item{...}{Currently unused; reserved for future arguments.}
 }
@@ -188,9 +188,12 @@ if (requireNamespace("plotly", quietly = TRUE)) {
 }
 \dontrun{
 p <- qqr_heatmap(fit, sig_overlay = "stars")
-htmlwidgets::saveWidget(p, "heatmap.html", selfcontained = TRUE)
+## needs pandoc for a self-contained file
+htmlwidgets::saveWidget(p, file.path(tempdir(), "heatmap.html"),
+                        selfcontained = TRUE)
 ## Static PNG (requires the Python 'kaleido' package)
-qqr_heatmap(fit, snapshot = TRUE, snapshot_file = "heatmap.png")
+qqr_heatmap(fit, snapshot = TRUE,
+            snapshot_file = file.path(tempdir(), "heatmap.png"))
 }
 
 }

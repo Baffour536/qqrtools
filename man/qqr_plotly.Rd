@@ -28,7 +28,7 @@ qqr_plotly(
   title = NULL,
   digits = 2L,
   snapshot = FALSE,
-  snapshot_file = "qqr_plotly.png",
+  snapshot_file = NULL,
   ...
 )
 }
@@ -119,7 +119,7 @@ tooltips.  Default \code{2L}.}
 \code{FALSE}.}
 
 \item{snapshot_file}{Character; PNG file path.  Default
-\code{"qqr_plotly.png"}.}
+\code{NULL}; must be supplied when \code{snapshot = TRUE}.}
 
 \item{...}{Currently unused.}
 }
@@ -191,7 +191,9 @@ if (requireNamespace("plotly", quietly = TRUE)) {
 }
 \dontrun{
 p <- qqr_plotly(fit, type = "surface", show_zero_plane = TRUE)
-htmlwidgets::saveWidget(p, "surface.html", selfcontained = TRUE)
+## needs pandoc for a self-contained file
+htmlwidgets::saveWidget(p, file.path(tempdir(), "surface.html"),
+                        selfcontained = TRUE)
 }
 
 }

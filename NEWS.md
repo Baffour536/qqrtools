@@ -1,3 +1,14 @@
+# qqrtools 0.4.1
+
+* Preparation for CRAN. The export functions `excel.qqr()`, `word.qqr()`,
+  `excel.compare.qqr()` and `word.compare.qqr()` no longer have a default
+  output file in the working directory: the `file` argument must be given.
+  Likewise `snapshot_file` in `qqr_heatmap()`, `qqr_contour()`,
+  `qqr_plotly()` and `qqr_cor_heatmap()` has no default and must be given
+  when `snapshot = TRUE`.
+* Documentation: return value of the `compare()` generic; author
+  affiliations.
+
 # qqrtools 0.4.0
 
 ## Bandwidth and bias

@@ -6,7 +6,7 @@
 \usage{
 word.qqr(
   x,
-  file = "QQR_results.docx",
+  file,
   coef = x$independent,
   which = c("both", "coef", "pvalue", "coef_stars"),
   grid_subset = NULL,
@@ -19,7 +19,8 @@ word.qqr(
 \code{\link{qqr}}.}
 
 \item{file}{Character string giving the path to the Word document to be
-created. The default is \code{"QQR_results.docx"}.}
+created. There is no default: supply a path, for example
+\code{tempfile(fileext = ".docx")}.}
 
 \item{coef}{Character string identifying which coefficient surface to
 export. This can be the quantile regressor name, \code{"intercept"}

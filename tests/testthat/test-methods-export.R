@@ -172,3 +172,14 @@ test_that("np-based bandwidths are recorded (not on CRAN)", {
     expect_identical(res$method, m)
   }
 })
+
+test_that("export and snapshot functions require an explicit output path", {
+  dat <- .ls_data(n = 80, seed = 51)
+  fit <- qqr(y ~ x, data = dat, taus = c(0.25, 0.75), m = 3)
+  skip_if_not_installed("openxlsx")
+  expect_error(excel.qqr(fit), "file")
+  skip_if_not_installed("plotly")
+  expect_error(qqr_heatmap(fit, snapshot = TRUE), "snapshot_file")
+  expect_error(qqr_contour(fit, snapshot = TRUE), "snapshot_file")
+  expect_error(qqr_plotly(fit, snapshot = TRUE), "snapshot_file")
+})

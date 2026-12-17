@@ -1381,7 +1381,7 @@ surface3d.qqr <- function(x,
 #'                    alongside the interactive widget.  Default \code{FALSE}.
 #' @param snapshot_file Character; file path for the static PNG.  Used only
 #'                    when \code{snapshot = TRUE}.  Default
-#'                    \code{"qqr_heatmap.png"}.
+#'                    \code{NULL}; must be supplied when \code{snapshot = TRUE}.
 #' @param ...         Currently unused; reserved for future arguments.
 #'
 #' @return A \code{plotly} object.  The object displays automatically in the
@@ -1419,9 +1419,12 @@ surface3d.qqr <- function(x,
 #' }
 #' \dontrun{
 #' p <- qqr_heatmap(fit, sig_overlay = "stars")
-#' htmlwidgets::saveWidget(p, "heatmap.html", selfcontained = TRUE)
+#' ## needs pandoc for a self-contained file
+#' htmlwidgets::saveWidget(p, file.path(tempdir(), "heatmap.html"),
+#'                         selfcontained = TRUE)
 #' ## Static PNG (requires the Python 'kaleido' package)
-#' qqr_heatmap(fit, snapshot = TRUE, snapshot_file = "heatmap.png")
+#' qqr_heatmap(fit, snapshot = TRUE,
+#'             snapshot_file = file.path(tempdir(), "heatmap.png"))
 #' }
 #'
 #' @export
@@ -1442,7 +1445,7 @@ qqr_heatmap <- function(x,
                         title         = NULL,
                         digits        = 2L,
                         snapshot      = FALSE,
-                        snapshot_file = "qqr_heatmap.png",
+                        snapshot_file = NULL,
                         ...) {
 
   if (!requireNamespace("plotly", quietly = TRUE))
@@ -1608,6 +1611,9 @@ qqr_heatmap <- function(x,
 
   ## -- 7. Optional static snapshot -------------------------------------------
   if (snapshot) {
+    if (is.null(snapshot_file))
+      stop("Supply \'snapshot_file\' (a path for the PNG) when snapshot = TRUE.",
+           call. = FALSE)
     tryCatch(
       plotly::save_image(p, snapshot_file),
       error = function(e) message(
@@ -1718,7 +1724,7 @@ qqr_heatmap <- function(x,
 #' @param snapshot    Logical; save a static PNG snapshot.  Default
 #'                    \code{FALSE}.
 #' @param snapshot_file Character; file path for the PNG.  Default
-#'                    \code{"qqr_contour.png"}.
+#'                    \code{NULL}; must be supplied when \code{snapshot = TRUE}.
 #' @param ...         Currently unused.
 #'
 #' @return A \code{plotly} object.  Displays automatically in the RStudio
@@ -1751,7 +1757,9 @@ qqr_heatmap <- function(x,
 #' }
 #' \dontrun{
 #' p <- qqr_contour(fit)
-#' htmlwidgets::saveWidget(p, "contour.html", selfcontained = TRUE)
+#' ## needs pandoc for a self-contained file
+#' htmlwidgets::saveWidget(p, file.path(tempdir(), "contour.html"),
+#'                         selfcontained = TRUE)
 #' }
 #'
 #' @export
@@ -1773,7 +1781,7 @@ qqr_contour <- function(x,
                         title         = NULL,
                         digits        = 2L,
                         snapshot      = FALSE,
-                        snapshot_file = "qqr_contour.png",
+                        snapshot_file = NULL,
                         ...) {
 
   if (!requireNamespace("plotly", quietly = TRUE))
@@ -1908,6 +1916,9 @@ qqr_contour <- function(x,
 
   ## -- 9. Optional snapshot --------------------------------------------------
   if (snapshot) {
+    if (is.null(snapshot_file))
+      stop("Supply \'snapshot_file\' (a path for the PNG) when snapshot = TRUE.",
+           call. = FALSE)
     tryCatch(
       plotly::save_image(p, snapshot_file),
       error = function(e) message("Snapshot failed: ", e$message)
@@ -2037,7 +2048,7 @@ qqr_contour <- function(x,
 #' @param snapshot        Logical; save a static PNG snapshot.  Default
 #'                        \code{FALSE}.
 #' @param snapshot_file   Character; PNG file path.  Default
-#'                        \code{"qqr_plotly.png"}.
+#'                        \code{NULL}; must be supplied when \code{snapshot = TRUE}.
 #' @param ...             Currently unused.
 #'
 #' @return A \code{plotly} object.  Displays automatically in the RStudio
@@ -2072,7 +2083,9 @@ qqr_contour <- function(x,
 #' }
 #' \dontrun{
 #' p <- qqr_plotly(fit, type = "surface", show_zero_plane = TRUE)
-#' htmlwidgets::saveWidget(p, "surface.html", selfcontained = TRUE)
+#' ## needs pandoc for a self-contained file
+#' htmlwidgets::saveWidget(p, file.path(tempdir(), "surface.html"),
+#'                         selfcontained = TRUE)
 #' }
 #'
 #' @export
@@ -2101,7 +2114,7 @@ qqr_plotly <- function(x,
                        title              = NULL,
                        digits             = 2L,
                        snapshot           = FALSE,
-                       snapshot_file      = "qqr_plotly.png",
+                       snapshot_file      = NULL,
                        ...) {
 
   if (!requireNamespace("plotly", quietly = TRUE))
@@ -2359,6 +2372,9 @@ qqr_plotly <- function(x,
 
   ## -- Snapshot --------------------------------------------------------------
   if (snapshot) {
+    if (is.null(snapshot_file))
+      stop("Supply \'snapshot_file\' (a path for the PNG) when snapshot = TRUE.",
+           call. = FALSE)
     tryCatch(
       plotly::save_image(p, snapshot_file),
       error = function(e) message("Snapshot failed: ", e$message)
@@ -2604,7 +2620,7 @@ qqr_plotly <- function(x,
 #' @param snapshot    Logical; save a static PNG snapshot of the plot.
 #'                    Default \code{FALSE}.
 #' @param snapshot_file Character; file path for the PNG.  Default
-#'                    \code{"qqr_cor_heatmap.png"}.
+#'                    \code{NULL}; must be supplied when \code{snapshot = TRUE}.
 #' @param ...         Currently unused.
 #'
 #' @return A named list of class \code{"qqr_cor_heatmap"} with the following
@@ -2684,7 +2700,7 @@ qqr_cor_heatmap <- function(x,
                             digits            = 2L,
                             min_cell_n        = 3L,
                             snapshot          = FALSE,
-                            snapshot_file     = "qqr_cor_heatmap.png",
+                            snapshot_file     = NULL,
                             ...) {
 
   if (!requireNamespace("plotly", quietly = TRUE))
@@ -2969,6 +2985,9 @@ qqr_cor_heatmap <- function(x,
 
   ## -- 12. Snapshot ----------------------------------------------------------
   if (snapshot) {
+    if (is.null(snapshot_file))
+      stop("Supply \'snapshot_file\' (a path for the PNG) when snapshot = TRUE.",
+           call. = FALSE)
     tryCatch(
       plotly::save_image(p, snapshot_file),
       error = function(e) message(
