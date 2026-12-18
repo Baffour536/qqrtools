@@ -1,3 +1,8 @@
+# qqrtools 0.4.2
+
+* README: links to `audit/` and `LICENSE.md` now point to the GitHub
+  repository, because these files are not part of the CRAN package.
+
 # qqrtools 0.4.1
 
 * Preparation for CRAN. The export functions `excel.qqr()`, `word.qqr()`,

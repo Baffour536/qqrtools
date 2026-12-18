@@ -1,6 +1,14 @@
+## Resubmission
+
+This is a resubmission. In this version I have:
+
+* Replaced the relative links to `audit/` and `LICENSE.md` in README.md
+  (files excluded from the package) with absolute links to the GitHub
+  repository, as requested.
+
 ## Submission
 
-This is the first submission of qqrtools to CRAN.
+qqrtools was first submitted to CRAN as version 0.4.1.
 
 qqrtools estimates quantile-on-quantile regression (Sim and Zhou, 2015)
 by kernel-weighted local polynomial quantile regression, with bandwidth
